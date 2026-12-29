@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", system-ui, -apple-system, sans-serif;
+  --font-body: "Nunito", system-ui, -apple-system, sans-serif;
+
+  --color-cream: #fff8ec;
+  --color-cream-deep: #ffefd6;
+  --color-card: #fffdf7;
+  --color-ink: #231f3a;
+  --color-ink-soft: #595273;
+
+  --color-coral: #ff5d5d;
+  --color-coral-dark: #e03f3f;
+  --color-sunny: #ffb020;
+  --color-sunny-dark: #d98d00;
+  --color-mint: #18b8a4;
+  --color-mint-dark: #0e9080;
+  --color-sky: #3b8bff;
+  --color-sky-dark: #216ad9;
+  --color-berry: #7c5cff;
+  --color-berry-dark: #5b3cd9;
+  --color-pink: #ff6fb5;
+  --color-pink-dark: #db4b92;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Tactile storybook polka-dot canvas */
+.bg-storybook-dots {
+  background-color: #fff8ec;
+  background-image:
+    radial-gradient(rgba(255, 176, 32, 0.22) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(124, 92, 255, 0.14) 1.5px, transparent 1.5px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+}
+
+/* Soft notebook line pattern for feature backdrops */
+.bg-grid-soft {
+  background-image:
+    linear-gradient(to right, rgba(35, 31, 58, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 31, 58, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Playful chunky toy shadows */
+.shadow-toy {
+  box-shadow: 0 6px 0 0 rgba(35, 31, 58, 0.14), 0 12px 24px -10px rgba(35, 31, 58, 0.18);
+}
+
+.shadow-toy-lg {
+  box-shadow: 0 10px 0 0 rgba(35, 31, 58, 0.14), 0 22px 40px -14px rgba(35, 31, 58, 0.22);
+}
+
+.shadow-toy-ink {
+  box-shadow: 0 5px 0 0 #231f3a;
+}
+
+.shadow-toy-ink-sm {
+  box-shadow: 0 3px 0 0 #231f3a;
+}
+
+.pressable {
+  transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 160ms ease;
+}
+
+.pressable:active {
+  transform: translateY(3px);
+}
+
+/* Float keyframes for decorative letter blocks */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--block-rot, -6deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(calc(var(--block-rot, -6deg) * -0.5));
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow {
+    animation: none;
+  }
+}
+
+/* Custom warm scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #ffefd6;
+}
+::-webkit-scrollbar-thumb {
+  background: #ffb020;
+  border-radius: 999px;
+  border: 2px solid #ffefd6;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff5d5d;
+}

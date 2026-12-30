@@ -44,16 +44,16 @@ export function HeroSection({ onOpenTrial }: HeroSectionProps) {
   return (
     <section
       id="hero"
-      className="relative min-h-[86vh] bg-storybook-dots pt-8 pb-16 md:pt-12 md:pb-20 px-5 sm:px-8 lg:px-14 md:pr-24 lg:pr-28 flex flex-col justify-center overflow-hidden"
+      className="relative bg-storybook-dots pt-4 pb-12 md:pt-6 md:pb-16 px-5 sm:px-8 lg:px-14 md:pr-24 lg:pr-28 overflow-hidden"
     >
       <div className="max-w-6xl mx-auto w-full relative z-10">
         {/* Clean brand header */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-10 md:mb-12">
-          <div className="flex items-center gap-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-5 md:mb-7">
+          <div className="flex items-center gap-3">
             <img
               src="/images/logo-transparent.png"
               alt={ACADEMY.name}
-              className="h-16 sm:h-20 w-auto object-contain shrink-0"
+              className="h-20 sm:h-24 -my-3 w-auto object-contain shrink-0"
             />
             <div className="hidden sm:flex items-center gap-1.5 text-xs sm:text-sm font-bold text-ink-soft pl-3 border-l-2 border-ink/15">
               <MapPin className="w-3.5 h-3.5 text-coral shrink-0" />

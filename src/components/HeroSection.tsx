@@ -51,9 +51,9 @@ export function HeroSection({ onOpenTrial }: HeroSectionProps) {
         <div className="flex flex-wrap items-center justify-between gap-4 mb-10 md:mb-12">
           <div className="flex items-center gap-3.5">
             <img
-              src="/images/logo.jpg"
+              src="/images/logo-transparent.png"
               alt={ACADEMY.name}
-              className="h-14 sm:h-16 w-auto object-contain mix-blend-multiply shrink-0"
+              className="h-16 sm:h-20 w-auto object-contain shrink-0"
             />
             <div className="hidden sm:flex items-center gap-1.5 text-xs sm:text-sm font-bold text-ink-soft pl-3 border-l-2 border-ink/15">
               <MapPin className="w-3.5 h-3.5 text-coral shrink-0" />
@@ -133,7 +133,7 @@ export function HeroSection({ onOpenTrial }: HeroSectionProps) {
             transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 flex flex-col items-center"
           >
-            <div className="relative w-full max-w-md rounded-[34px] bg-card border-2 border-ink shadow-toy-lg p-6 sm:p-7 overflow-hidden">
+            <div className="relative w-full max-w-lg rounded-[34px] bg-card border-2 border-ink shadow-toy-lg p-4 sm:p-6 overflow-hidden">
               <div
                 aria-hidden="true"
                 className="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-sunny/25"
@@ -145,16 +145,16 @@ export function HeroSection({ onOpenTrial }: HeroSectionProps) {
 
               <div className="relative z-10 flex flex-col items-center text-center">
                 {/* Soft-edge blended founder & Phonics Passionate logo portrait */}
-                <div className="relative w-full max-w-[330px] aspect-square mx-auto mb-2 overflow-hidden rounded-[26px]">
+                <div className="relative w-full max-w-[440px] aspect-square mx-auto mb-1 overflow-hidden rounded-[26px]">
                   <img
                     src="/images/founder-hero.jpg"
                     alt="Ms. N. Sangeetha with Phonics Passionate logo"
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-cover object-top scale-[1.03]"
                     style={{
                       WebkitMaskImage:
-                        'radial-gradient(ellipse 88% 88% at 50% 50%, #000 66%, transparent 100%)',
+                        'radial-gradient(ellipse 96% 94% at 50% 48%, #000 76%, transparent 100%)',
                       maskImage:
-                        'radial-gradient(ellipse 88% 88% at 50% 50%, #000 66%, transparent 100%)',
+                        'radial-gradient(ellipse 96% 94% at 50% 48%, #000 76%, transparent 100%)',
                     }}
                   />
                   {/* Soft cream edge merge overlay */}
@@ -163,7 +163,7 @@ export function HeroSection({ onOpenTrial }: HeroSectionProps) {
                     className="pointer-events-none absolute inset-0"
                     style={{
                       background:
-                        'linear-gradient(to bottom, #fffdf7 0%, transparent 14%, transparent 78%, #fffdf7 100%), linear-gradient(to right, #fffdf7 0%, transparent 12%, transparent 88%, #fffdf7 100%)',
+                        'linear-gradient(to bottom, #fffdf7 0%, transparent 8%, transparent 84%, #fffdf7 100%), linear-gradient(to right, #fffdf7 0%, transparent 7%, transparent 93%, #fffdf7 100%)',
                     }}
                   />
                 </div>

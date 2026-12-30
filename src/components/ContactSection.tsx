@@ -267,9 +267,9 @@ export function ContactSection() {
         <div className="mt-12 pt-6 pb-20 md:pb-0 border-t-2 border-ink/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm font-bold text-ink-soft text-center sm:text-left">
           <div className="flex items-center gap-3">
             <img
-              src="/images/logo.jpg"
+              src="/images/logo-transparent.png"
               alt={ACADEMY.name}
-              className="h-10 w-auto object-contain mix-blend-multiply"
+              className="h-14 w-auto object-contain"
             />
             <span>· Rajakilpakkam, Chennai</span>
           </div>

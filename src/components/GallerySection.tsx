@@ -89,9 +89,6 @@ export function GallerySection() {
             </motion.div>
           ))}
         </div>
-        <p className="mt-5 text-center text-xs font-bold text-ink-soft">
-          Ready to swap in your real classroom & event photos from the Google Business Profile anytime.
-        </p>
       </div>
     </section>
   );

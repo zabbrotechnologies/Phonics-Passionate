@@ -77,20 +77,6 @@ export function ReviewsSection() {
             </motion.article>
           ))}
         </div>
-
-        <p className="mt-6 text-center text-xs sm:text-sm font-bold text-ink-soft">
-          Highlights above reflect recurring themes across Phonics Passionate’s public
-          5.0-star parent reviews. Visit the{' '}
-          <a
-            href={ACADEMY.googleProfileUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-coral underline decoration-2 underline-offset-2 hover:text-ink"
-          >
-            Google Business Profile
-          </a>{' '}
-          for full reviews, photos & directions.
-        </p>
       </div>
     </section>
   );

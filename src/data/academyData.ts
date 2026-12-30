@@ -283,7 +283,7 @@ export const COURSES: CourseItem[] = [
     title: 'Phonics Foundations',
     academicYears: ['2026–27 Open', '2027–28 Pre-Enroll'],
     eligibility: 'Ages 3.5 – 8 yrs (Pre-KG to Grade 3)',
-    duration: '6 – 9 Months · 2 or 3 days/week',
+    duration: '2 sessions per week',
     modeTag: 'Offline & Online',
     tagline: 'From first letter sounds to fearless storybook reading.',
     description:
@@ -305,7 +305,7 @@ export const COURSES: CourseItem[] = [
     title: 'English Conversation & Grammar',
     academicYears: ['2026–27 Open', '2027–28 Open'],
     eligibility: 'Ages 5 – 12 yrs (UKG to Grade 6)',
-    duration: '4 – 6 Months per level',
+    duration: '2 sessions per week',
     modeTag: 'Offline & Online',
     tagline: 'Speak smoothly, frame clear sentences, shine on stage.',
     description:
@@ -327,7 +327,7 @@ export const COURSES: CourseItem[] = [
     title: 'Skill Development',
     academicYears: ['2026–27 Open', 'Summer Camp 2027'],
     eligibility: 'Ages 4 – 10 yrs',
-    duration: '3 – 6 Months · Flexible batches',
+    duration: '2 sessions per week',
     modeTag: 'Interactive Batches',
     tagline: 'Curiosity, focus, creativity, and independent habits.',
     description:
@@ -349,7 +349,7 @@ export const COURSES: CourseItem[] = [
     title: 'Vedic Maths Training',
     academicYears: ['2026–27 Open', '2027–28 Open'],
     eligibility: 'Ages 7 – 14 yrs (Grade 2 to Grade 9)',
-    duration: '6 Months · Level 1 & Level 2',
+    duration: '2 sessions per week',
     modeTag: 'Offline & Online',
     tagline: 'Turn tricky calculations into lightning-fast mental tricks.',
     description:
@@ -368,10 +368,10 @@ export const COURSES: CourseItem[] = [
     id: 'cuemath',
     symbol: 'Cue',
     icon: 'calculator',
-    title: 'Cue Maths',
+    title: 'Cue Math',
     academicYears: ['2026–27 Open', '2027–28 Open'],
-    eligibility: 'Ages 6 – 15 yrs (Grade 1 to Grade 10)',
-    duration: 'Ongoing · 2 – 3 sessions/week',
+    eligibility: 'Ages 5 – 14 yrs (UKG to Grade 8)',
+    duration: '2 sessions per week',
     modeTag: 'Offline & Online',
     tagline: 'Think visually, understand deeply, solve with confidence.',
     description:

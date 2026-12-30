@@ -150,7 +150,7 @@ export function HeroSection({ onOpenTrial }: HeroSectionProps) {
                 {/* Soft-edge blended founder & Phonics Passionate logo portrait */}
                 <div className="relative w-full max-w-[330px] aspect-square mx-auto mb-2 overflow-hidden rounded-[26px]">
                   <img
-                    src="/images/founder-hero.jpg"
+                    src="/images/founder-hero.png"
                     alt="Ms. N. Sangeetha with Phonics Passionate logo"
                     className="w-full h-full object-cover object-top"
                     style={{

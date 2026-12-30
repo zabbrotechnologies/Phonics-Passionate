@@ -72,15 +72,7 @@ export function AboutSection() {
                   </div>
 
                   {!isOpen ? (
-                    <div>
-                      <div className="font-display font-bold text-xl text-ink">{item.label}</div>
-                      <div
-                        style={{ color: item.darkColor }}
-                        className="text-xs font-extrabold uppercase tracking-wider mt-1"
-                      >
-                        Hover +
-                      </div>
-                    </div>
+                    <div className="font-display font-bold text-xl text-ink">{item.label}</div>
                   ) : (
                     <AnimatePresence mode="wait">
                       <motion.div

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Volume2, MapPin } from 'lucide-react';
 import { ACADEMY } from '../data/academyData';
 
@@ -126,12 +126,12 @@ export function HeroSection({ onOpenTrial }: HeroSectionProps) {
             </div>
           </motion.div>
 
-          {/* Right: Storybook Card + 3 Hover-Expanding Symbol Chips */}
+          {/* Right: Storybook Card + Smooth Stationary Hover Chips (shifted slightly up on desktop) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 flex flex-col items-center"
+            className="lg:col-span-5 flex flex-col items-center lg:-mt-16"
           >
             <div className="relative w-full max-w-lg rounded-[34px] bg-card border-2 border-ink shadow-toy-lg p-4 sm:p-6 overflow-hidden">
               <div
@@ -173,43 +173,58 @@ export function HeroSection({ onOpenTrial }: HeroSectionProps) {
                 </div>
                 <p className="text-sm font-bold text-ink-soft">{ACADEMY.qualification}</p>
 
-                {/* 3 Hover-Expanding Mini Symbol Chips */}
-                <div className="mt-5 w-full flex flex-wrap items-center justify-center gap-2.5">
-                  {HERO_SYMBOLS.map((chip) => {
-                    const isOpen = hoveredChip === chip.id;
-                    return (
-                      <motion.button
-                        key={chip.id}
-                        type="button"
-                        layout
-                        onMouseEnter={() => setHoveredChip(chip.id)}
-                        onMouseLeave={() => setHoveredChip(null)}
-                        onClick={() =>
-                          setHoveredChip((prev) => (prev === chip.id ? null : chip.id))
-                        }
-                        transition={{ type: 'spring', stiffness: 360, damping: 26 }}
-                        style={{
-                          backgroundColor: isOpen ? chip.color : chip.bg,
-                          color: isOpen ? '#FFFFFF' : '#231F3A',
-                        }}
-                        className="flex items-center gap-2 rounded-2xl border-2 border-ink shadow-toy-ink-sm px-3.5 py-2 cursor-pointer text-left"
-                      >
-                        <span className="font-display font-bold text-base leading-none whitespace-nowrap">
+                {/* 3 Stationary Symbol Chips + Butter-Smooth Detail Strip (zero jitter!) */}
+                <div
+                  className="mt-4 w-full flex flex-col items-center"
+                  onMouseLeave={() => setHoveredChip(null)}
+                >
+                  <div className="flex items-center justify-center gap-2.5">
+                    {HERO_SYMBOLS.map((chip) => {
+                      const isOpen = hoveredChip === chip.id;
+                      return (
+                        <button
+                          key={chip.id}
+                          type="button"
+                          onMouseEnter={() => setHoveredChip(chip.id)}
+                          onFocus={() => setHoveredChip(chip.id)}
+                          onClick={() =>
+                            setHoveredChip((prev) => (prev === chip.id ? null : chip.id))
+                          }
+                          style={{
+                            backgroundColor: isOpen ? chip.color : chip.bg,
+                            color: isOpen ? '#FFFFFF' : '#231F3A',
+                          }}
+                          className="rounded-2xl border-2 border-ink shadow-toy-ink-sm px-4 py-2 font-display font-bold text-base leading-none whitespace-nowrap cursor-pointer transition-all duration-200 hover:-translate-y-0.5"
+                        >
                           {chip.glyph}
-                        </span>
-                        {isOpen && (
-                          <motion.span
-                            initial={{ opacity: 0, width: 0 }}
-                            animate={{ opacity: 1, width: 'auto' }}
-                            className="text-xs font-extrabold leading-tight max-w-[140px]"
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Reserved-height detail strip so the card never jumps or flickers */}
+                  <div className="mt-2.5 min-h-[44px] w-full flex items-center justify-center">
+                    <AnimatePresence mode="wait">
+                      {(() => {
+                        const activeChip = HERO_SYMBOLS.find((c) => c.id === hoveredChip);
+                        if (!activeChip) return null;
+                        return (
+                          <motion.div
+                            key={activeChip.id}
+                            initial={{ opacity: 0, y: 5 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -4 }}
+                            transition={{ duration: 0.18, ease: 'easeOut' }}
+                            style={{ backgroundColor: activeChip.color }}
+                            className="px-4 py-2 rounded-2xl border-2 border-ink shadow-toy-ink-sm text-white text-xs sm:text-[13px] font-extrabold leading-tight text-center max-w-[300px]"
                           >
-                            <span className="block">{chip.label}</span>
-                            <span className="font-semibold opacity-95">{chip.detail}</span>
-                          </motion.span>
-                        )}
-                      </motion.button>
-                    );
-                  })}
+                            <span>{activeChip.label}</span>
+                            <span className="opacity-90 font-semibold"> — {activeChip.detail}</span>
+                          </motion.div>
+                        );
+                      })()}
+                    </AnimatePresence>
+                  </div>
                 </div>
               </div>
             </div>

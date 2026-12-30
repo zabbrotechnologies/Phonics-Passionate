@@ -265,11 +265,12 @@ export function ContactSection() {
 
         {/* Footer bar (extra bottom padding on mobile so floating buttons never overlap) */}
         <div className="mt-12 pt-6 pb-20 md:pb-0 border-t-2 border-ink/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm font-bold text-ink-soft text-center sm:text-left">
-          <div className="flex items-center gap-2.5">
-            <span className="w-8 h-8 rounded-xl bg-coral text-white font-display font-bold text-xs border-2 border-ink flex items-center justify-center">
-              PP
-            </span>
-            <span className="font-display font-bold text-ink">{ACADEMY.name}</span>
+          <div className="flex items-center gap-3">
+            <img
+              src="/images/logo.jpg"
+              alt={ACADEMY.name}
+              className="h-10 w-auto object-contain mix-blend-multiply"
+            />
             <span>· Rajakilpakkam, Chennai</span>
           </div>
           <div>© {new Date().getFullYear()} {ACADEMY.name}. All rights reserved.</div>

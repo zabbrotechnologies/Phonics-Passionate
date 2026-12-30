@@ -49,18 +49,15 @@ export function HeroSection({ onOpenTrial }: HeroSectionProps) {
       <div className="max-w-6xl mx-auto w-full relative z-10">
         {/* Clean brand header */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-10 md:mb-12">
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-coral border-2 border-ink shadow-toy-ink-sm flex items-center justify-center text-white font-display font-bold text-lg -rotate-3">
-              PP
-            </div>
-            <div>
-              <div className="font-display font-bold text-xl sm:text-2xl leading-none text-ink">
-                {ACADEMY.name}
-              </div>
-              <div className="flex items-center gap-1 text-xs sm:text-sm font-bold text-ink-soft mt-1">
-                <MapPin className="w-3.5 h-3.5 text-coral" />
-                Rajakilpakkam, Chennai · Online & Offline
-              </div>
+          <div className="flex items-center gap-3.5">
+            <img
+              src="/images/logo.jpg"
+              alt={ACADEMY.name}
+              className="h-14 sm:h-16 w-auto object-contain mix-blend-multiply shrink-0"
+            />
+            <div className="hidden sm:flex items-center gap-1.5 text-xs sm:text-sm font-bold text-ink-soft pl-3 border-l-2 border-ink/15">
+              <MapPin className="w-3.5 h-3.5 text-coral shrink-0" />
+              <span>Rajakilpakkam, Chennai · Online & Offline</span>
             </div>
           </div>
         </div>

@@ -81,10 +81,14 @@ export function RightNavbar({ onOpenTrial }: RightNavbarProps) {
             type="button"
             onClick={() => scrollTo('hero')}
             aria-label="Phonics Passionate Home"
-            className="w-11 h-11 rounded-2xl bg-coral text-white font-display font-bold text-sm flex items-center justify-center border-2 border-ink shadow-toy-ink-sm pressable hover:rotate-[-6deg] transition-transform cursor-pointer mb-0.5"
+            className="w-11 h-11 rounded-2xl bg-white p-1 flex items-center justify-center border-2 border-ink shadow-toy-ink-sm pressable hover:scale-105 transition-transform cursor-pointer mb-0.5 overflow-hidden"
             title="Phonics Passionate"
           >
-            PP
+            <img
+              src="/images/logo.jpg"
+              alt="Phonics Passionate"
+              className="w-full h-full object-contain"
+            />
           </button>
 
           {NAV_ITEMS.map((item) => {

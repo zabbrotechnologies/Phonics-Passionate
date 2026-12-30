@@ -53,8 +53,9 @@ export function CoursesSection({ onSelectCourse }: CoursesSectionProps) {
               <motion.div
                 key={course.id}
                 layout
-                onMouseEnter={() => setActiveId(course.id)}
-                onFocus={() => setActiveId(course.id)}
+                onPointerEnter={(e) => {
+                  if (e.pointerType === 'mouse') setActiveId(course.id);
+                }}
                 onClick={() => setActiveId(course.id)}
                 tabIndex={0}
                 role="button"

@@ -100,8 +100,12 @@ export function RightNavbar({ onOpenTrial }: RightNavbarProps) {
               <div
                 key={item.id}
                 className="relative flex items-center justify-center"
-                onMouseEnter={() => setHoveredId(item.id)}
-                onMouseLeave={() => setHoveredId(null)}
+                onPointerEnter={(e) => {
+                  if (e.pointerType === 'mouse') setHoveredId(item.id);
+                }}
+                onPointerLeave={(e) => {
+                  if (e.pointerType === 'mouse') setHoveredId(null);
+                }}
               >
                 {/* ABSOLUTE floating pill so the dock white background NEVER widens */}
                 <AnimatePresence>
@@ -157,8 +161,12 @@ export function RightNavbar({ onOpenTrial }: RightNavbarProps) {
           {/* Quick Enquiry trigger */}
           <div
             className="relative flex items-center justify-center"
-            onMouseEnter={() => setHoveredId('trial-cta')}
-            onMouseLeave={() => setHoveredId(null)}
+            onPointerEnter={(e) => {
+              if (e.pointerType === 'mouse') setHoveredId('trial-cta');
+            }}
+            onPointerLeave={(e) => {
+              if (e.pointerType === 'mouse') setHoveredId(null);
+            }}
           >
             <AnimatePresence>
               {hoveredId === 'trial-cta' && (

@@ -173,10 +173,12 @@ export function HeroSection({ onOpenTrial }: HeroSectionProps) {
                 </div>
                 <p className="text-sm font-bold text-ink-soft">{ACADEMY.qualification}</p>
 
-                {/* 3 Stationary Symbol Chips + Butter-Smooth Detail Strip (zero jitter!) */}
+                {/* 3 Stationary Symbol Chips + Butter-Smooth Detail Strip (single-tap on touch, hover on mouse!) */}
                 <div
                   className="mt-4 w-full flex flex-col items-center"
-                  onMouseLeave={() => setHoveredChip(null)}
+                  onPointerLeave={(e) => {
+                    if (e.pointerType === 'mouse') setHoveredChip(null);
+                  }}
                 >
                   <div className="flex items-center justify-center gap-2.5">
                     {HERO_SYMBOLS.map((chip) => {
@@ -185,8 +187,9 @@ export function HeroSection({ onOpenTrial }: HeroSectionProps) {
                         <button
                           key={chip.id}
                           type="button"
-                          onMouseEnter={() => setHoveredChip(chip.id)}
-                          onFocus={() => setHoveredChip(chip.id)}
+                          onPointerEnter={(e) => {
+                            if (e.pointerType === 'mouse') setHoveredChip(chip.id);
+                          }}
                           onClick={() =>
                             setHoveredChip((prev) => (prev === chip.id ? null : chip.id))
                           }

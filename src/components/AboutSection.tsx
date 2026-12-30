@@ -44,7 +44,9 @@ export function AboutSection() {
               <motion.div
                 key={item.id}
                 layout
-                onMouseEnter={() => setAboutActive(item.id)}
+                onPointerEnter={(e) => {
+                  if (e.pointerType === 'mouse') setAboutActive(item.id);
+                }}
                 onClick={() => setAboutActive(item.id)}
                 tabIndex={0}
                 role="button"
@@ -118,8 +120,9 @@ export function AboutSection() {
               <motion.div
                 key={feat.id}
                 layout
-                onMouseEnter={() => setFeatureActive(feat.id)}
-                onFocus={() => setFeatureActive(feat.id)}
+                onPointerEnter={(e) => {
+                  if (e.pointerType === 'mouse') setFeatureActive(feat.id);
+                }}
                 onClick={() =>
                   setFeatureActive((prev) => (prev === feat.id ? null : feat.id))
                 }
